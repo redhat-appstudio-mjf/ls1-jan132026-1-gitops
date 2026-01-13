@@ -1,0 +1,17 @@
+# Persistent Volume Claim for Llama Stack Data
+# Stores vector databases, SQLite databases, and file storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: ls1-jan132026-1
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: ls1-jan132026-1-llama-data
+  name: ls1-jan132026-1-llama-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+
